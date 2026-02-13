@@ -1,66 +1,123 @@
-## Foundry
+# Student Attendance Smart Contract
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+## Overview
 
-Foundry consists of:
+This project is a simple Solidity smart contract that manages student attendance on-chain. It demonstrates the use of structs, state variables, events, deployment, and interaction using Foundry.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+Deployed on: **CoreDAO Testnet2**
 
-## Documentation
+---
 
-https://book.getfoundry.sh/
+## Features
 
-## Usage
+- Add a new student
+- Update attendance status
+- Store students in an array
+- Emit events when:
+  - A student is added
+  - Attendance is updated
 
-### Build
+---
 
-```shell
-$ forge build
+## Tech Stack
+
+- Solidity
+- Foundry (Forge & Cast)
+- VS Code
+- CoreDAO Testnet2
+
+---
+
+## Contract Structure
+
+**Student Struct**
+
+- name
+- age
+- present (attendance status)
+
+**State Variable**
+
+- `Student[] public students;`
+
+**Main Functions**
+
+- `addStudent(string name, uint age)`
+- `updateAttendance(uint studentId, bool present)`
+- `getStudent(uint studentId)`
+- `totalStudents()`
+
+---
+
+## Setup
+
+Install Foundry:
+
+```bash
+curl -L https://foundry.paradigm.xyz | bash
+foundryup
 ```
 
-### Test
+Create a `.env` file:
 
-```shell
-$ forge test
+```
+PRIVATE_KEY=0xYOUR_PRIVATE_KEY
+RPC_URL=https://rpc.test2.btcs.network
 ```
 
-### Format
+---
 
-```shell
-$ forge fmt
+## Compile
+
+```bash
+forge build
 ```
 
-### Gas Snapshots
+---
 
-```shell
-$ forge snapshot
+## Deploy
+
+```bash
+source .env
+
+forge script script/DeployStudentAttendance.s.sol:DeployStudentAttendance \
+  --rpc-url $RPC_URL \
+  --broadcast
 ```
 
-### Anvil
+---
 
-```shell
-$ anvil
+## Interact
+
+Set contract address: 0xC0Ec101eE03095d9f3E3a7BEA427833904A28758
+
+```bash
+export CONTRACT=YOUR_CONTRACT_ADDRESS
 ```
 
-### Deploy
+Add a student:
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+```bash
+cast send $CONTRACT "addStudent(string,uint256)" "Jimi" 25 \
+--rpc-url $RPC_URL --private-key $PRIVATE_KEY
 ```
 
-### Cast
+Update attendance:
 
-```shell
-$ cast <subcommand>
+```bash
+cast send $CONTRACT "updateAttendance(uint256,bool)" 0 true \
+--rpc-url $RPC_URL --private-key $PRIVATE_KEY
 ```
 
-### Help
+Read data:
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+```bash
+cast call $CONTRACT "getStudent(uint256)(string,uint256,bool)" 0 \
+--rpc-url $RPC_URL
 ```
+
+---
+
+## Author
+
+Jimi Adetayo
